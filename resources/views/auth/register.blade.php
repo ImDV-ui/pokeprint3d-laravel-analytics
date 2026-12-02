@@ -1,81 +1,76 @@
 @extends('layouts.app')
 
-@section('title', 'Crear Cuenta — PolyForge 3D')
+@section('title', 'Crear cuenta — PokéPrint 3D')
 
 @section('content')
-<div class="max-w-lg mx-auto px-4 py-12">
-    <div class="rounded-2xl border border-slate-800 bg-forge-900 p-8 shadow-xl">
-        <h1 class="text-2xl font-black text-white mb-1">Crear cuenta</h1>
-        <p class="text-sm text-slate-400 mb-6">Únete a PolyForge 3D para guardar tu carrito y seguir tus impresiones.</p>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="soft-panel p-4 p-md-5 shadow-sm">
+                <h1 class="h3 fw-bold mb-1">Crear cuenta</h1>
+                <p class="text-secondary small mb-4">Regístrate en segundos para comprar tus figuras 3D de Pokémon.</p>
 
-        @if($errors->any())
-            <div class="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300 space-y-1">
-                @foreach($errors->all() as $error)
-                    <div>{{ $error }}</div>
-                @endforeach
+                @if($errors->any())
+                    <div class="alert alert-danger rounded-4 small">
+                        @foreach($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('register.store') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nombre completo *</label>
+                        <input type="text" name="name" value="{{ old('name') }}" required class="form-control rounded-pill px-3">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Email *</label>
+                            <input type="email" name="email" value="{{ old('email') }}" required class="form-control rounded-pill px-3">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Teléfono</label>
+                            <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+34 600 000 000" class="form-control rounded-pill px-3">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Dirección</label>
+                        <input type="text" name="address" value="{{ old('address') }}" placeholder="Calle, número, piso..." class="form-control rounded-pill px-3">
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Ciudad</label>
+                            <input type="text" name="city" value="{{ old('city') }}" class="form-control rounded-pill px-3">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Código Postal</label>
+                            <input type="text" name="postal_code" value="{{ old('postal_code') }}" class="form-control rounded-pill px-3">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Contraseña *</label>
+                            <input type="password" name="password" required class="form-control rounded-pill px-3">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-semibold">Repetir contraseña *</label>
+                            <input type="password" name="password_confirmation" required class="form-control rounded-pill px-3">
+                        </div>
+                    </div>
+
+                    <button type="submit" data-track="register_submit" class="btn btn-poke w-100">Crear mi cuenta</button>
+                </form>
+
+                <hr class="my-4">
+                <p class="text-center small text-secondary mb-0">
+                    ¿Ya tienes cuenta? <a href="{{ route('login') }}" class="text-danger fw-semibold text-decoration-none">Inicia sesión</a>
+                </p>
             </div>
-        @endif
-
-        <form method="POST" action="{{ route('register.store') }}" class="space-y-4">
-            @csrf
-            <div>
-                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Nombre completo *</label>
-                <input type="text" name="name" value="{{ old('name') }}" required
-                       class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Email *</label>
-                    <input type="email" name="email" value="{{ old('email') }}" required
-                           class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Teléfono</label>
-                    <input type="text" name="phone" value="{{ old('phone') }}" placeholder="+34 600 000 000"
-                           class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Dirección de envío</label>
-                <input type="text" name="address" value="{{ old('address') }}" placeholder="Calle, número, piso..."
-                       class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-            </div>
-
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Ciudad</label>
-                    <input type="text" name="city" value="{{ old('city') }}"
-                           class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Código Postal</label>
-                    <input type="text" name="postal_code" value="{{ old('postal_code') }}"
-                           class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Contraseña *</label>
-                    <input type="password" name="password" required
-                           class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Confirmar *</label>
-                    <input type="password" name="password_confirmation" required
-                           class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                </div>
-            </div>
-
-            <button type="submit" data-track="register_submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition mt-2">
-                Crear mi cuenta
-            </button>
-        </form>
-
-        <div class="mt-6 pt-5 border-t border-slate-800 text-center text-xs text-slate-400">
-            ¿Ya tienes cuenta? <a href="{{ route('login') }}" class="text-cyan-400 hover:underline font-semibold">Inicia sesión</a>
         </div>
     </div>
 </div>

@@ -1,173 +1,166 @@
 @extends('layouts.app')
 
-@section('title', $product->name . ' — PolyForge 3D')
+@section('title', $product->name . ' — PokéPrint 3D')
 
 @push('meta')
     <meta name="analytics-product-id" content="{{ $product->id }}">
 @endpush
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <nav class="text-xs text-slate-400 mb-6 flex items-center gap-2">
-        <a href="{{ route('home') }}" class="hover:text-white">Inicio</a>
-        <span>/</span>
-        <a href="{{ route('products.index', ['category' => $product->category]) }}" class="hover:text-white">{{ $product->category }}</a>
-        <span>/</span>
-        <span class="text-slate-200">{{ $product->name }}</span>
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-secondary text-decoration-none">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('products.index', ['category' => $product->category]) }}" class="text-secondary text-decoration-none">{{ $product->category }}</a></li>
+            <li class="breadcrumb-item active text-dark fw-semibold">{{ $product->name }}</li>
+        </ol>
     </nav>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- Studio Visual -->
-        <div class="lg:col-span-6">
-            <div class="relative rounded-2xl border border-slate-800 bg-forge-900 overflow-hidden group">
-                <img id="product-main-img" src="{{ $product->image_url }}" alt="{{ $product->name }}" class="w-full aspect-square object-cover transition duration-500">
-                @if($product->discount_percent)
-                    <span class="absolute top-4 left-4 px-3 py-1 rounded-lg text-xs font-black bg-rose-500 text-white">
-                        AHORRA {{ $product->discount_percent }}%
-                    </span>
-                @endif
-                <button type="button" id="zoom-toggle-btn"
-                        data-track="product_zoom_image"
-                        data-track-key="product_spec_click"
-                        data-product-id="{{ $product->id }}"
-                        class="absolute bottom-4 right-4 px-3 py-1.5 rounded-lg bg-forge-950/85 hover:bg-cyan-500 hover:text-slate-950 border border-slate-700 text-xs font-semibold transition">
-                    🔍 Ampliar vista 3D
-                </button>
-            </div>
-        </div>
-
-        <!-- Product Info & Buy Box -->
-        <div class="lg:col-span-6 flex flex-col">
-            <div class="flex items-center gap-2 text-xs mb-2">
-                <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 font-semibold">{{ $product->category }}</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-mono">SKU: {{ $product->sku }}</span>
-                <span class="text-slate-400 ml-auto">👁 {{ $productViewsCount }} vistas</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight mb-4">{{ $product->name }}</h1>
-
-            <div class="flex items-baseline gap-3 mb-6">
-                <span class="text-4xl font-black text-white">{{ number_format($product->price, 2, ',', '.') }} €</span>
-                @if($product->original_price)
-                    <span class="text-lg text-slate-500 line-through">{{ number_format($product->original_price, 2, ',', '.') }} €</span>
-                @endif
-                <span class="text-xs text-emerald-400 font-semibold ml-auto">
-                    @if($product->stock > 0)
-                        ● En stock ({{ $product->stock }} uds.)
-                    @else
-                        ● Agotado
+    <div class="soft-panel p-4 p-lg-5 mb-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="poke-img-stage rounded-4 border position-relative">
+                    <img id="product-main-img" src="{{ $product->image_url }}" alt="{{ $product->name }}" class="rounded-4">
+                    @if($product->discount_percent)
+                        <span class="badge text-bg-danger position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2">
+                            Oferta -{{ $product->discount_percent }}%
+                        </span>
                     @endif
-                </span>
-            </div>
-
-            <p class="text-slate-300 leading-relaxed mb-6">{{ $product->description }}</p>
-
-            <!-- 3D Technical Specs Grid -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
-                <div class="rounded-xl border border-slate-800 bg-forge-900 p-3">
-                    <div class="text-[11px] text-slate-400 uppercase">Escala</div>
-                    <div class="font-bold text-white text-sm mt-0.5">{{ $product->scale }}</div>
-                </div>
-                <div class="rounded-xl border border-slate-800 bg-forge-900 p-3">
-                    <div class="text-[11px] text-slate-400 uppercase">Altura</div>
-                    <div class="font-bold text-white text-sm mt-0.5">{{ $product->height_cm }} cm</div>
-                </div>
-                <div class="rounded-xl border border-slate-800 bg-forge-900 p-3">
-                    <div class="text-[11px] text-slate-400 uppercase">Impresión 3D</div>
-                    <div class="font-bold text-white text-sm mt-0.5">{{ $product->print_hours }} horas</div>
-                </div>
-                <div class="rounded-xl border border-slate-800 bg-forge-900 p-3 col-span-2 sm:col-span-2">
-                    <div class="text-[11px] text-slate-400 uppercase">Material</div>
-                    <div class="font-bold text-cyan-300 text-sm mt-0.5">{{ $product->material }}</div>
-                </div>
-                <div class="rounded-xl border border-slate-800 bg-forge-900 p-3">
-                    <div class="text-[11px] text-slate-400 uppercase">Acabado</div>
-                    <div class="font-bold text-white text-sm mt-0.5">{{ $product->finish }}</div>
+                    <button type="button" id="zoom-toggle-btn"
+                            data-track="product_zoom_image"
+                            data-track-key="product_spec_click"
+                            data-product-id="{{ $product->id }}"
+                            class="btn btn-light btn-sm rounded-pill shadow-sm position-absolute bottom-0 end-0 m-3">
+                        <i class="bi bi-zoom-in me-1"></i>Ampliar
+                    </button>
                 </div>
             </div>
 
-            <!-- Add to Cart Form -->
-            @auth
-                <form method="POST" action="{{ route('cart.add', $product->slug) }}" class="space-y-3 mb-8">
-                    @csrf
-                    <div class="flex items-center gap-3">
-                        <label class="text-xs font-semibold uppercase text-slate-400">Cantidad</label>
-                        <input type="number" name="quantity" value="1" min="1" max="{{ max(1, $product->stock) }}"
-                               class="w-24 rounded-lg bg-forge-900 border border-slate-700 px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-cyan-500">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button type="submit" name="buy_now" value="0" @disabled($product->stock < 1)
-                                data-track="product_add_to_cart"
-                                data-product-id="{{ $product->id }}"
-                                class="py-3.5 px-5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-40 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/20">
-                            Añadir al carrito
-                        </button>
-                        <button type="submit" name="buy_now" value="1" @disabled($product->stock < 1)
-                                data-track="product_buy_now"
-                                data-product-id="{{ $product->id }}"
-                                class="py-3.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-bold text-sm transition">
-                            Comprar ahora
-                        </button>
-                    </div>
-                </form>
-            @else
-                <div class="rounded-xl border border-slate-800 bg-forge-900 p-4 mb-8 flex items-center justify-between gap-4">
-                    <p class="text-sm text-slate-300">Inicia sesión o crea una cuenta para añadir esta figura a tu carrito.</p>
-                    <a href="{{ route('login') }}" data-track="product_guest_login" class="shrink-0 px-4 py-2 rounded-lg bg-cyan-500 text-slate-950 font-bold text-xs">
-                        Iniciar sesión
-                    </a>
+            <div class="col-lg-6">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge rounded-pill text-bg-danger bg-opacity-10 text-danger px-3 py-1.5">{{ $product->category }}</span>
+                    <span class="small text-secondary ms-auto"><i class="bi bi-eye me-1"></i>{{ $productViewsCount }} visitas</span>
                 </div>
-            @endauth
 
-            <!-- Interactive Tracked Spec Tabs -->
-            <div class="rounded-2xl border border-slate-800 bg-forge-900 overflow-hidden">
-                <div class="flex border-b border-slate-800 text-xs font-semibold">
-                    <button type="button" data-tab="specs" data-track="tab_specs_3d" data-track-key="product_spec_click" data-product-id="{{ $product->id }}"
-                            class="tab-btn flex-1 py-3 px-4 text-cyan-400 border-b-2 border-cyan-400 bg-forge-800/50">
-                        Especificaciones 3D
-                    </button>
-                    <button type="button" data-tab="shipping" data-track="tab_shipping" data-track-key="product_spec_click" data-product-id="{{ $product->id }}"
-                            class="tab-btn flex-1 py-3 px-4 text-slate-400 hover:text-white">
-                        Envío Protegido
-                    </button>
-                    <button type="button" data-tab="care" data-track="tab_resin_care" data-track-key="product_spec_click" data-product-id="{{ $product->id }}"
-                            class="tab-btn flex-1 py-3 px-4 text-slate-400 hover:text-white">
-                        Cuidados Resina
-                    </button>
+                <h1 class="display-6 fw-bold mb-3">{{ $product->name }}</h1>
+
+                <div class="d-flex align-items-baseline gap-2 mb-3">
+                    <span class="display-6 fw-bold text-dark">{{ number_format($product->price, 2, ',', '.') }} €</span>
+                    @if($product->original_price)
+                        <span class="fs-5 text-secondary text-decoration-line-through">{{ number_format($product->original_price, 2, ',', '.') }} €</span>
+                    @endif
+                    <span class="badge rounded-pill {{ $product->stock > 0 ? 'text-bg-success' : 'text-bg-secondary' }} ms-auto">
+                        {{ $product->stock > 0 ? "Disponible ({$product->stock} uds.)" : 'Agotado' }}
+                    </span>
                 </div>
-                <div class="p-4 text-xs text-slate-300 leading-relaxed">
-                    <div id="tab-specs" class="tab-panel">
-                        Impresión por estereolitografía LCD 8K con capas de 22 micras, curado UV dual de 360° y control de calidad pieza por pieza antes del embalaje.
+
+                <p class="text-secondary mb-4">{{ $product->description }}</p>
+
+                <div class="row g-2 mb-4 text-center">
+                    <div class="col-4">
+                        <div class="p-2.5 rounded-3 bg-light border">
+                            <div class="small text-secondary">Altura</div>
+                            <div class="fw-bold small">{{ $product->height_cm }} cm</div>
+                        </div>
                     </div>
-                    <div id="tab-shipping" class="tab-panel hidden">
-                        Envío gratuito a partir de 120 €. Embalaje con espuma troquelada de alta densidad, seguimiento en tiempo real y seguro contra roturas incluido.
+                    <div class="col-4">
+                        <div class="p-2.5 rounded-3 bg-light border">
+                            <div class="small text-secondary">Material</div>
+                            <div class="fw-bold small">{{ $product->material }}</div>
+                        </div>
                     </div>
-                    <div id="tab-care" class="tab-panel hidden">
-                        Evitar exposición prolongada a luz solar directa. Limpiar el polvo con pincel de cerdas suaves o aire comprimido a baja presión.
+                    <div class="col-4">
+                        <div class="p-2.5 rounded-3 bg-light border">
+                            <div class="small text-secondary">Acabado</div>
+                            <div class="fw-bold small">{{ $product->finish }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                @auth
+                    <form method="POST" action="{{ route('cart.add', $product->slug) }}" class="mb-4">
+                        @csrf
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <label class="small fw-semibold text-secondary">Cantidad:</label>
+                            <input type="number" name="quantity" value="1" min="1" max="{{ max(1, $product->stock) }}"
+                                   class="form-control rounded-pill text-center" style="width: 90px;">
+                        </div>
+                        <div class="d-grid d-sm-flex gap-2">
+                            <button type="submit" name="buy_now" value="0" @disabled($product->stock < 1)
+                                    data-track="product_add_to_cart"
+                                    data-product-id="{{ $product->id }}"
+                                    class="btn btn-poke btn-lg flex-grow-1">
+                                <i class="bi bi-bag-plus me-1"></i>Añadir al carrito
+                            </button>
+                            <button type="submit" name="buy_now" value="1" @disabled($product->stock < 1)
+                                    data-track="product_buy_now"
+                                    data-product-id="{{ $product->id }}"
+                                    class="btn btn-dark btn-lg rounded-pill px-4 fw-semibold">
+                                Comprar ya
+                            </button>
+                        </div>
+                    </form>
+                @else
+                    <div class="alert alert-light border rounded-4 d-flex align-items-center justify-content-between gap-3 mb-4">
+                        <span class="small">Inicia sesión para añadir esta figura a tu carrito.</span>
+                        <a href="{{ route('login') }}" data-track="product_guest_login" class="btn btn-poke btn-sm">Iniciar sesión</a>
+                    </div>
+                @endauth
+
+                <!-- Simple Info Accordion -->
+                <div class="accordion accordion-flush border rounded-4 overflow-hidden" id="pokeDetailsAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#accPrint"
+                                    data-track="tab_specs_3d" data-track-key="product_spec_click" data-product-id="{{ $product->id }}">
+                                <i class="bi bi-printer me-2 text-danger"></i>Detalles de impresión 3D
+                            </button>
+                        </h2>
+                        <div id="accPrint" class="accordion-collapse collapse" data-bs-parent="#pokeDetailsAccordion">
+                            <div class="accordion-body small text-secondary">
+                                Impresa en {{ $product->material }} con acabado {{ strtolower($product->finish) }}. Tiempo estimado de impresión: {{ $product->print_hours }}h. Referencia: <code>{{ $product->sku }}</code>.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#accShip"
+                                    data-track="tab_shipping" data-track-key="product_spec_click" data-product-id="{{ $product->id }}">
+                                <i class="bi bi-truck me-2 text-danger"></i>Envío y protección
+                            </button>
+                        </h2>
+                        <div id="accShip" class="accordion-collapse collapse" data-bs-parent="#pokeDetailsAccordion">
+                            <div class="accordion-body small text-secondary">
+                                Envío gratis en pedidos desde 60 €. Cada figura va protegida en espuma a medida y con número de seguimiento.
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Related Figures -->
     @if($related->isNotEmpty())
-        <section class="mt-16 pt-10 border-t border-slate-800">
-            <h2 class="text-xl font-bold text-white mb-6">Otras figuras que podrían interesarte</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <section>
+            <h2 class="h4 fw-bold mb-3">También te puede gustar</h2>
+            <div class="row g-3">
                 @foreach($related as $rel)
-                    <a href="{{ route('products.show', ['product' => $rel->slug, 'from' => 'related_products']) }}"
-                       data-track="related_product_click"
-                       data-track-key="product_click"
-                       data-product-id="{{ $rel->id }}"
-                       class="group rounded-xl border border-slate-800 bg-forge-900 overflow-hidden hover:border-cyan-500/50 transition">
-                        <img src="{{ $rel->image_url }}" alt="{{ $rel->name }}" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition">
-                        <div class="p-3.5">
-                            <div class="text-[11px] text-cyan-400">{{ $rel->category }}</div>
-                            <div class="font-bold text-white text-sm truncate mt-0.5">{{ $rel->name }}</div>
-                            <div class="font-black text-slate-200 text-sm mt-1">{{ number_format($rel->price, 2, ',', '.') }} €</div>
-                        </div>
-                    </a>
+                    <div class="col-6 col-lg-3">
+                        <a href="{{ route('products.show', ['product' => $rel->slug, 'from' => 'related_products']) }}"
+                           data-track="related_product_click"
+                           data-track-key="product_click"
+                           data-product-id="{{ $rel->id }}"
+                           class="poke-card d-block text-decoration-none text-dark h-100">
+                            <div class="poke-img-stage">
+                                <img src="{{ $rel->image_url }}" alt="{{ $rel->name }}">
+                            </div>
+                            <div class="p-3">
+                                <div class="small text-danger fw-semibold">{{ $rel->category }}</div>
+                                <div class="fw-bold text-truncate">{{ $rel->name }}</div>
+                                <div class="fw-bold text-dark mt-1">{{ number_format($rel->price, 2, ',', '.') }} €</div>
+                            </div>
+                        </a>
+                    </div>
                 @endforeach
             </div>
         </section>
@@ -177,27 +170,14 @@
 
 @push('scripts')
 <script>
-    document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.tab-btn').forEach(b => {
-                b.classList.remove('text-cyan-400', 'border-b-2', 'border-cyan-400', 'bg-forge-800/50');
-                b.classList.add('text-slate-400');
-            });
-            btn.classList.add('text-cyan-400', 'border-b-2', 'border-cyan-400', 'bg-forge-800/50');
-            btn.classList.remove('text-slate-400');
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById('tab-' + btn.dataset.tab)?.classList.remove('hidden');
-        });
-    });
-
     const zoomBtn = document.getElementById('zoom-toggle-btn');
     const mainImg = document.getElementById('product-main-img');
     if (zoomBtn && mainImg) {
         let zoomed = false;
         zoomBtn.addEventListener('click', () => {
             zoomed = !zoomed;
-            mainImg.classList.toggle('scale-125', zoomed);
-            zoomBtn.textContent = zoomed ? '🔍 Restablecer vista' : '🔍 Ampliar vista 3D';
+            mainImg.style.transform = zoomed ? 'scale(1.25)' : 'scale(1)';
+            zoomBtn.innerHTML = zoomed ? '<i class="bi bi-zoom-out me-1"></i>Normal' : '<i class="bi bi-zoom-in me-1"></i>Ampliar';
         });
     }
 </script>

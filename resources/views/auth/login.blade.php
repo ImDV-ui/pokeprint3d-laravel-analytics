@@ -1,51 +1,51 @@
 @extends('layouts.app')
 
-@section('title', 'Iniciar Sesión — PolyForge 3D')
+@section('title', 'Iniciar sesión — PokéPrint 3D')
 
 @section('content')
-<div class="max-w-md mx-auto px-4 py-14">
-    <div class="rounded-2xl border border-slate-800 bg-forge-900 p-8 shadow-xl">
-        <h1 class="text-2xl font-black text-white mb-1">Iniciar sesión</h1>
-        <p class="text-sm text-slate-400 mb-6">Accede a tu carrito, pedidos 3D y perfil de coleccionista.</p>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="soft-panel p-4 p-md-5 shadow-sm">
+                <h1 class="h3 fw-bold mb-1">Iniciar sesión</h1>
+                <p class="text-secondary small mb-4">Entra para ver tu carrito y el estado de tus pedidos.</p>
 
-        @if($errors->any())
-            <div class="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-300 space-y-1">
-                @foreach($errors->all() as $error)
-                    <div>{{ $error }}</div>
-                @endforeach
+                @if($errors->any())
+                    <div class="alert alert-danger rounded-4 small">
+                        @foreach($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('login.attempt') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Correo electrónico</label>
+                        <input type="email" name="email" value="{{ old('email') }}" required autofocus class="form-control rounded-pill px-3">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Contraseña</label>
+                        <input type="password" name="password" required class="form-control rounded-pill px-3">
+                    </div>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="remember" id="rememberCheck">
+                        <label class="form-check-label small text-secondary" for="rememberCheck">Recordar mi sesión</label>
+                    </div>
+                    <button type="submit" data-track="login_submit" class="btn btn-poke w-100">Entrar</button>
+                </form>
+
+                <hr class="my-4">
+                <p class="text-center small text-secondary mb-3">
+                    ¿No tienes cuenta? <a href="{{ route('register') }}" class="text-danger fw-semibold text-decoration-none">Regístrate gratis</a>
+                </p>
+
+                <div class="bg-light border rounded-4 p-3 small text-secondary">
+                    <div class="fw-semibold text-dark mb-1">Cuentas demo:</div>
+                    <div>Cliente: <code>cliente@polyforge3d.com</code> / <code>password</code></div>
+                    <div>Admin: <code>admin@polyforge3d.com</code> / <code>password</code></div>
+                </div>
             </div>
-        @endif
-
-        <form method="POST" action="{{ route('login.attempt') }}" class="space-y-4">
-            @csrf
-            <div>
-                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Email</label>
-                <input type="email" name="email" value="{{ old('email') }}" required autofocus
-                       class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-            </div>
-            <div>
-                <label class="block text-xs font-semibold uppercase text-slate-400 mb-1.5">Contraseña</label>
-                <input type="password" name="password" required
-                       class="w-full rounded-xl bg-forge-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-            </div>
-            <label class="flex items-center gap-2 text-xs text-slate-300">
-                <input type="checkbox" name="remember" class="rounded border-slate-700 bg-forge-950 text-cyan-500">
-                Recordar mi sesión
-            </label>
-            <button type="submit" data-track="login_submit" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
-                Entrar
-            </button>
-        </form>
-
-        <div class="mt-6 pt-5 border-t border-slate-800 text-center text-xs text-slate-400">
-            ¿No tienes cuenta?
-            <a href="{{ route('register') }}" class="text-cyan-400 hover:underline font-semibold">Regístrate aquí</a>
-        </div>
-
-        <div class="mt-4 rounded-xl bg-forge-950 border border-slate-800 p-3 text-[11px] text-slate-400 space-y-1">
-            <div class="font-semibold text-slate-300">Cuentas de prueba:</div>
-            <div>Cliente: <code class="text-cyan-300">cliente@polyforge3d.com</code> / <code class="text-cyan-300">password</code></div>
-            <div>Admin: <code class="text-amber-300">admin@polyforge3d.com</code> / <code class="text-amber-300">password</code></div>
         </div>
     </div>
 </div>

@@ -33,10 +33,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->brandName('PolyForge 3D · Analytics')
+            ->brandName('PokéPrint 3D · Analytics')
             ->colors([
-                'primary' => Color::Cyan,
-                'info' => Color::Indigo,
+                'primary' => Color::Red,
+                'info' => Color::Blue,
                 'success' => Color::Emerald,
                 'warning' => Color::Amber,
                 'danger' => Color::Rose,

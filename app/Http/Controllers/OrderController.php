@@ -57,7 +57,7 @@ class OrderController extends Controller
         }
 
         $subtotal = $cart->subtotal;
-        $shippingCost = $subtotal >= 120 ? 0.00 : 7.90;
+        $shippingCost = $subtotal >= 60 ? 0.00 : 4.90;
         $tax = round($subtotal * 0.21, 2);
         $total = round($subtotal + $shippingCost, 2);
 
@@ -116,7 +116,7 @@ class OrderController extends Controller
                 $subtotal += $item->quantity * $item->product->price;
             }
 
-            $shippingCost = $subtotal >= 120 ? 0.00 : 7.90;
+            $shippingCost = $subtotal >= 60 ? 0.00 : 4.90;
             $tax = round($subtotal * 0.21, 2);
             $total = round($subtotal + $shippingCost, 2);
 

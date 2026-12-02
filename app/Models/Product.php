@@ -80,37 +80,36 @@ class Product extends Model
     public static function categories(): array
     {
         return [
-            'Anime & Manga',
-            'Sci-Fi & Mecha',
-            'Fantasía & RPG',
-            'Videojuegos',
-            'Bustos & Esculturas',
-            'Edición Limitada',
+            'Fuego',
+            'Agua',
+            'Eléctrico',
+            'Planta',
+            'Fantasma',
+            'Legendarios',
+            'Clásicos',
         ];
     }
 
     public static function materials(): array
     {
         return [
-            'Resina 8K Ultra HD',
-            'Resina UV Premium',
-            'Resina Translúcida LED',
-            'PLA+ Silk Metálico',
+            'Resina 8K',
+            'PLA+ Mate',
+            'Resina Translúcida',
         ];
     }
 
     public static function scales(): array
     {
-        return ['1:4', '1:6', '1:8', '1:10', '1:12', 'Busto'];
+        return ['Pequeña (12 cm)', 'Mediana (18 cm)', 'Grande (25 cm)'];
     }
 
     public static function finishes(): array
     {
         return [
             'Pintada a mano',
-            'Sin pintar (Kit DIY)',
-            'Acabado Metálico',
-            'Efecto Mármol / Bronce',
+            'Acabado Mate',
+            'Sin pintar (DIY)',
         ];
     }
 }

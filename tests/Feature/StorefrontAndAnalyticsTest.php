@@ -23,26 +23,25 @@ class StorefrontAndAnalyticsTest extends TestCase
 
     public function test_home_and_catalog_filters_track_analytics(): void
     {
-        $this->get('/')->assertStatus(200)->assertSee('PolyForge');
+        $this->get('/')->assertStatus(200)->assertSee('Poké');
 
-        $this->get('/productos?q=mecha&category=Sci-Fi+%26+Mecha')
+        $this->get('/productos?q=charizard&category=Fuego')
             ->assertStatus(200)
-            ->assertSee('Titan Vanguard MK-IV Mecha');
+            ->assertSee('Charizard 3D');
 
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_CATALOG_VIEW]);
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_PRODUCT_SEARCH]);
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_FILTER_APPLIED]);
 
-        // Zero results search tracking
-        $this->get('/productos?q=figura_inexistente_xyz_999')->assertStatus(200);
+        $this->get('/productos?q=pokemon_inexistente_xyz_999')->assertStatus(200);
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_SEARCH_ZERO_RESULTS]);
     }
 
     public function test_user_lifecycle_register_update_delete(): void
     {
         $this->post('/registro', [
-            'name' => 'Test Collector',
-            'email' => 'collector@example.com',
+            'name' => 'Ash Ketchum',
+            'email' => 'ash@example.com',
             'password' => 'secret123',
             'password_confirmation' => 'secret123',
             'city' => 'Madrid',
@@ -52,12 +51,12 @@ class StorefrontAndAnalyticsTest extends TestCase
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_USER_REGISTERED]);
 
         $this->put('/perfil', [
-            'name' => 'Collector Updated',
-            'email' => 'collector@example.com',
+            'name' => 'Ash Maestro',
+            'email' => 'ash@example.com',
             'city' => 'Barcelona',
         ])->assertRedirect();
 
-        $this->assertDatabaseHas('users', ['email' => 'collector@example.com', 'name' => 'Collector Updated']);
+        $this->assertDatabaseHas('users', ['email' => 'ash@example.com', 'name' => 'Ash Maestro']);
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_USER_PROFILE_UPDATED]);
 
         $this->delete('/perfil', [
@@ -65,37 +64,32 @@ class StorefrontAndAnalyticsTest extends TestCase
         ])->assertRedirect(route('home'));
 
         $this->assertGuest();
-        $this->assertDatabaseMissing('users', ['email' => 'collector@example.com']);
+        $this->assertDatabaseMissing('users', ['email' => 'ash@example.com']);
         $this->assertDatabaseHas('analytics', ['key' => Analytic::KEY_USER_ACCOUNT_DELETED]);
     }
 
     public function test_full_product_funnel_to_order_purchase(): void
     {
         $user = User::where('email', 'cliente@polyforge3d.com')->firstOrFail();
-        $product = Product::where('slug', 'titan-vanguard-mk-iv-mecha')->firstOrFail();
+        $product = Product::where('slug', 'charizard-3d-edicion-llama')->firstOrFail();
         $initialStock = $product->stock;
 
         $this->actingAs($user);
 
-        // 1. View product
         $this->get(route('products.show', ['product' => $product->slug, 'from' => 'catalog_grid']))
             ->assertStatus(200)
             ->assertSee($product->name);
 
-        // 2. Add to cart
         $this->post(route('cart.add', $product->slug), ['quantity' => 1])
             ->assertRedirect();
 
-        // 3. View cart
         $this->get(route('cart.index'))
             ->assertStatus(200)
             ->assertSee($product->name);
 
-        // 4. Checkout page
         $this->get(route('checkout.show'))
             ->assertStatus(200);
 
-        // 5. Place order
         $response = $this->post(route('checkout.store'), [
             'shipping_name' => $user->name,
             'shipping_email' => $user->email,
@@ -131,7 +125,6 @@ class StorefrontAndAnalyticsTest extends TestCase
             'product_id' => $product->id,
         ]);
 
-        // Test exception model logging
         $beforeCount = ExceptionModel::count();
         $this->get(route('demo.exception'))->assertStatus(500);
         $this->assertGreaterThan($beforeCount, ExceptionModel::count());
@@ -143,7 +136,7 @@ class StorefrontAndAnalyticsTest extends TestCase
         $customer = User::where('email', 'cliente@polyforge3d.com')->firstOrFail();
 
         $this->actingAs($customer)->get('/admin')->assertStatus(403);
-        $this->actingAs($admin)->get('/admin')->assertStatus(200)->assertSee('PolyForge 3D');
+        $this->actingAs($admin)->get('/admin')->assertStatus(200)->assertSee('PokéPrint 3D');
         $this->actingAs($admin)->get('/admin/analytics')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/exceptions')->assertStatus(200);
         $this->actingAs($admin)->get('/admin/products')->assertStatus(200);

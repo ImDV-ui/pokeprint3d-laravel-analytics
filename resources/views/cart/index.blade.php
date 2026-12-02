@@ -1,102 +1,96 @@
 @extends('layouts.app')
 
-@section('title', 'Mi Carrito — PolyForge 3D')
+@section('title', 'Mi Carrito — PokéPrint 3D')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <h1 class="text-3xl font-black text-white mb-2">Carrito de compra</h1>
-    <p class="text-sm text-slate-400 mb-8">Envío gratuito en pedidos superiores a 120 €.</p>
+<div class="container py-4">
+    <h1 class="h2 fw-bold mb-1">Mi Carrito</h1>
+    <p class="text-secondary small mb-4">Envío gratis en pedidos superiores a 60 €.</p>
 
     @if($cart->items->isEmpty())
-        <div class="rounded-2xl border border-slate-800 bg-forge-900 p-12 text-center">
-            <div class="text-4xl mb-3">🛒</div>
-            <h2 class="text-xl font-bold text-white mb-2">Tu carrito está vacío</h2>
-            <p class="text-sm text-slate-400 mb-6">Descubre nuestras figuras coleccionables en resina 8K.</p>
-            <a href="{{ route('products.index') }}" data-track="empty_cart_cta" class="inline-block px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">
-                Ir al catálogo 3D
-            </a>
+        <div class="soft-panel p-5 text-center">
+            <div class="display-4 mb-2">🛍️</div>
+            <h2 class="h4 fw-bold mb-2">Tu carrito está vacío</h2>
+            <p class="text-secondary small mb-4">Añade tus figuras 3D de Pokémon favoritas para empezar.</p>
+            <a href="{{ route('products.index') }}" data-track="empty_cart_cta" class="btn btn-poke">Ver catálogo</a>
         </div>
     @else
         @php
             $subtotal = $cart->subtotal;
-            $shipping = $subtotal >= 120 ? 0 : 7.90;
+            $shipping = $subtotal >= 60 ? 0 : 4.90;
             $total = $subtotal + $shipping;
-            $freePct = min(100, round(($subtotal / 120) * 100));
+            $freePct = min(100, round(($subtotal / 60) * 100));
         @endphp
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-8 space-y-4">
-                @foreach($cart->items as $item)
-                    <div class="rounded-2xl border border-slate-800 bg-forge-900 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                        <img src="{{ $item->product->image_url }}" alt="{{ $item->product->name }}" class="w-24 h-24 rounded-xl object-cover bg-forge-950 border border-slate-800">
-                        <div class="flex-1 min-w-0">
-                            <div class="text-xs text-cyan-400 font-semibold">{{ $item->product->category }}</div>
-                            <a href="{{ route('products.show', $item->product->slug) }}" class="font-bold text-white hover:text-cyan-300 transition block truncate">
-                                {{ $item->product->name }}
-                            </a>
-                            <div class="text-xs text-slate-400 mt-0.5">{{ $item->product->scale }} · {{ $item->product->material }}</div>
-                            <div class="text-sm font-bold text-slate-200 mt-1">{{ number_format($item->unit_price, 2, ',', '.') }} € / ud.</div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="d-flex flex-column gap-3">
+                    @foreach($cart->items as $item)
+                        <div class="soft-panel p-3 p-sm-4 d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                            <img src="{{ $item->product->image_url }}" alt="{{ $item->product->name }}" class="rounded-3 border" style="width: 90px; height: 90px; object-fit: cover;">
+                            <div class="flex-grow-1">
+                                <span class="small text-danger fw-semibold">{{ $item->product->category }}</span>
+                                <h3 class="h6 fw-bold mb-1">
+                                    <a href="{{ route('products.show', $item->product->slug) }}" class="text-dark text-decoration-none">{{ $item->product->name }}</a>
+                                </h3>
+                                <div class="small text-secondary">{{ number_format($item->unit_price, 2, ',', '.') }} € / ud.</div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <form method="POST" action="{{ route('cart.update', $item->id) }}" class="d-flex align-items-center gap-2 m-0">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" max="{{ max(1, $item->product->stock) }}"
+                                           class="form-control form-control-sm rounded-pill text-center" style="width: 66px;">
+                                    <button type="submit" data-track="cart_qty_update" data-product-id="{{ $item->product_id }}" class="btn btn-light border btn-sm rounded-pill px-3">Actualizar</button>
+                                </form>
+                                <form method="POST" action="{{ route('cart.remove', $item->id) }}" class="m-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" data-track="cart_remove_btn" data-product-id="{{ $item->product_id }}" class="btn btn-outline-danger btn-sm rounded-circle" title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </div>
-
-                        <div class="flex items-center gap-3">
-                            <form method="POST" action="{{ route('cart.update', $item->id) }}" class="flex items-center gap-2">
-                                @csrf
-                                @method('PATCH')
-                                <input type="number" name="quantity" value="{{ $item->quantity }}" min="1" max="{{ max(1, $item->product->stock) }}"
-                                       class="w-16 rounded-lg bg-forge-950 border border-slate-700 px-2 py-1.5 text-sm text-center text-white">
-                                <button type="submit" data-track="cart_qty_update" data-product-id="{{ $item->product_id }}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">
-                                    Actualizar
-                                </button>
-                            </form>
-
-                            <form method="POST" action="{{ route('cart.remove', $item->id) }}">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" data-track="cart_remove_btn" data-product-id="{{ $item->product_id }}" class="p-2 rounded-lg text-rose-400 hover:bg-rose-500/15 transition" title="Eliminar">
-                                    ✕
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
             </div>
 
-            <aside class="lg:col-span-4">
-                <div class="rounded-2xl border border-slate-800 bg-forge-900 p-6 sticky top-20 space-y-5">
-                    <h2 class="text-lg font-bold text-white">Resumen del pedido</h2>
+            <div class="col-lg-4">
+                <div class="soft-panel p-4">
+                    <h2 class="h5 fw-bold mb-3">Resumen</h2>
 
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-xs text-slate-400">
-                            <span>{{ $shipping === 0 ? '¡Tienes envío GRATIS!' : 'Te faltan ' . number_format(120 - $subtotal, 2, ',', '.') . ' € para envío gratis' }}</span>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small text-secondary mb-1">
+                            <span>{{ $shipping === 0 ? '¡Tienes envío GRATIS!' : 'Faltan ' . number_format(60 - $subtotal, 2, ',', '.') . ' € para envío gratis' }}</span>
                             <span>{{ $freePct }}%</span>
                         </div>
-                        <div class="h-2 rounded-full bg-forge-950 overflow-hidden">
-                            <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full" style="width: {{ $freePct }}%"></div>
+                        <div class="progress rounded-pill" style="height: 8px;">
+                            <div class="progress-bar bg-danger" style="width: {{ $freePct }}%"></div>
                         </div>
                     </div>
 
-                    <div class="space-y-2 text-sm border-t border-slate-800 pt-4">
-                        <div class="flex justify-between text-slate-300">
-                            <span>Subtotal ({{ $cart->total_items }} uds.)</span>
-                            <span>{{ number_format($subtotal, 2, ',', '.') }} €</span>
-                        </div>
-                        <div class="flex justify-between text-slate-300">
-                            <span>Envío protegido</span>
-                            <span class="{{ $shipping === 0 ? 'text-emerald-400 font-semibold' : '' }}">
-                                {{ $shipping === 0 ? 'GRATIS' : number_format($shipping, 2, ',', '.') . ' €' }}
-                            </span>
-                        </div>
-                        <div class="flex justify-between text-lg font-black text-white pt-3 border-t border-slate-800">
-                            <span>Total (IVA incl.)</span>
-                            <span>{{ number_format($total, 2, ',', '.') }} €</span>
-                        </div>
+                    <div class="d-flex justify-content-between small text-secondary mb-2">
+                        <span>Subtotal ({{ $cart->total_items }} uds.)</span>
+                        <span>{{ number_format($subtotal, 2, ',', '.') }} €</span>
+                    </div>
+                    <div class="d-flex justify-content-between small text-secondary mb-3">
+                        <span>Envío</span>
+                        <span class="{{ $shipping === 0 ? 'text-success fw-semibold' : '' }}">
+                            {{ $shipping === 0 ? 'GRATIS' : number_format($shipping, 2, ',', '.') . ' €' }}
+                        </span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fs-5 fw-bold mb-4">
+                        <span>Total</span>
+                        <span>{{ number_format($total, 2, ',', '.') }} €</span>
                     </div>
 
-                    <a href="{{ route('checkout.show') }}" data-track="cart_proceed_checkout" class="block w-full text-center py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/20">
-                        Tramitar pedido →
+                    <a href="{{ route('checkout.show') }}" data-track="cart_proceed_checkout" class="btn btn-poke w-100">
+                        Finalizar compra <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
-            </aside>
+            </div>
         </div>
     @endif
 </div>

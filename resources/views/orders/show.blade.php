@@ -1,96 +1,90 @@
 @extends('layouts.app')
 
-@section('title', 'Pedido ' . $order->order_number . ' — PolyForge 3D')
+@section('title', 'Pedido ' . $order->order_number . ' — PokéPrint 3D')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-    <div class="flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <a href="{{ route('orders.index') }}" class="text-xs text-cyan-400 hover:underline">← Volver a mis pedidos</a>
-            <h1 class="text-3xl font-black text-white mt-1">Pedido {{ $order->order_number }}</h1>
-            <p class="text-xs text-slate-400 mt-1">Realizado el {{ $order->created_at->format('d/m/Y H:i') }}</p>
-        </div>
-        <div class="text-right">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                Estado taller: {{ \App\Models\Order::statusLabels()[$order->status] ?? $order->status }}
-            </span>
-        </div>
-    </div>
-
-    <!-- Shipping Status Progress Bar -->
-    <div class="rounded-2xl border border-slate-800 bg-forge-900 p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-                <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Estado del envío</div>
-                <div class="text-lg font-bold text-white">
-                    {{ \App\Models\Order::shippingStatusLabels()[$order->shipping_status] ?? $order->shipping_status }}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <a href="{{ route('orders.index') }}" class="text-danger text-decoration-none small fw-semibold">← Volver a mis pedidos</a>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-4">
+                <div>
+                    <h1 class="h2 fw-bold mb-0">Pedido {{ $order->order_number }}</h1>
+                    <div class="small text-secondary">Realizado el {{ $order->created_at->format('d/m/Y H:i') }}</div>
                 </div>
+                <span class="badge rounded-pill text-bg-danger px-3 py-2">
+                    {{ \App\Models\Order::statusLabels()[$order->status] ?? $order->status }}
+                </span>
             </div>
-            @if($order->tracking_code)
-                <div class="rounded-lg bg-forge-950 border border-slate-800 px-3 py-1.5 text-xs">
-                    <span class="text-slate-400">Código tracking:</span>
-                    <span class="font-mono font-bold text-cyan-400 ml-1">{{ $order->tracking_code }}</span>
-                </div>
-            @endif
-        </div>
 
-        <div class="h-3 rounded-full bg-forge-950 overflow-hidden">
-            <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all" style="width: {{ $order->shipping_progress }}%"></div>
-        </div>
-
-        <div class="grid grid-cols-5 text-[11px] text-slate-400 text-center">
-            <span class="{{ $order->shipping_progress >= 15 ? 'text-cyan-300 font-semibold' : '' }}">Pendiente</span>
-            <span class="{{ $order->shipping_progress >= 35 ? 'text-cyan-300 font-semibold' : '' }}">Preparando</span>
-            <span class="{{ $order->shipping_progress >= 65 ? 'text-cyan-300 font-semibold' : '' }}">En tránsito</span>
-            <span class="{{ $order->shipping_progress >= 85 ? 'text-cyan-300 font-semibold' : '' }}">En reparto</span>
-            <span class="{{ $order->shipping_progress >= 100 ? 'text-emerald-400 font-semibold' : '' }}">Entregado</span>
-        </div>
-    </div>
-
-    <!-- Purchased Products List -->
-    <div class="rounded-2xl border border-slate-800 bg-forge-900 p-6">
-        <h2 class="text-lg font-bold text-white mb-4">Figuras compradas</h2>
-        <div class="divide-y divide-slate-800">
-            @foreach($order->items as $item)
-                <div class="py-3.5 flex items-center justify-between gap-4">
+            <!-- Shipping Progress -->
+            <div class="soft-panel p-4 mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                     <div>
-                        <div class="font-bold text-white">{{ $item->product_name }}</div>
-                        <div class="text-xs text-slate-400">SKU: {{ $item->product_sku ?? 'N/A' }} · {{ $item->quantity }} × {{ number_format($item->unit_price, 2, ',', '.') }} €</div>
+                        <div class="small text-secondary">Estado de envío</div>
+                        <div class="fw-bold fs-5">{{ \App\Models\Order::shippingStatusLabels()[$order->shipping_status] ?? $order->shipping_status }}</div>
                     </div>
-                    <div class="font-bold text-slate-200">{{ number_format($item->subtotal, 2, ',', '.') }} €</div>
+                    @if($order->tracking_code)
+                        <span class="badge text-bg-light border text-dark px-3 py-2">Tracking: <strong>{{ $order->tracking_code }}</strong></span>
+                    @endif
                 </div>
-            @endforeach
-        </div>
+                <div class="progress rounded-pill mb-2" style="height: 12px;">
+                    <div class="progress-bar bg-success" style="width: {{ $order->shipping_progress }}%"></div>
+                </div>
+                <div class="d-flex justify-content-between small text-secondary">
+                    <span>Pendiente</span>
+                    <span>Preparando</span>
+                    <span>En tránsito</span>
+                    <span>En reparto</span>
+                    <span>Entregado</span>
+                </div>
+            </div>
 
-        <div class="mt-4 pt-4 border-t border-slate-800 space-y-1.5 text-sm">
-            <div class="flex justify-between text-slate-400">
-                <span>Subtotal</span>
-                <span>{{ number_format($order->subtotal, 2, ',', '.') }} €</span>
+            <!-- Items -->
+            <div class="soft-panel p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3">Figuras compradas</h2>
+                <ul class="list-group list-group-flush">
+                    @foreach($order->items as $item)
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold">{{ $item->product_name }}</div>
+                                <div class="small text-secondary">{{ $item->quantity }} × {{ number_format($item->unit_price, 2, ',', '.') }} €</div>
+                            </div>
+                            <span class="fw-bold">{{ number_format($item->subtotal, 2, ',', '.') }} €</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <hr>
+                <div class="d-flex justify-content-between small text-secondary mb-1">
+                    <span>Subtotal</span>
+                    <span>{{ number_format($order->subtotal, 2, ',', '.') }} €</span>
+                </div>
+                <div class="d-flex justify-content-between small text-secondary mb-2">
+                    <span>Envío</span>
+                    <span>{{ $order->shipping_cost == 0 ? 'GRATIS' : number_format($order->shipping_cost, 2, ',', '.') . ' €' }}</span>
+                </div>
+                <div class="d-flex justify-content-between fs-5 fw-bold">
+                    <span>Total pagado</span>
+                    <span class="text-danger">{{ number_format($order->total, 2, ',', '.') }} €</span>
+                </div>
             </div>
-            <div class="flex justify-between text-slate-400">
-                <span>Envío</span>
-                <span>{{ $order->shipping_cost == 0 ? 'GRATIS' : number_format($order->shipping_cost, 2, ',', '.') . ' €' }}</span>
-            </div>
-            <div class="flex justify-between text-lg font-black text-white pt-2">
-                <span>Total pagado</span>
-                <span class="text-cyan-400">{{ number_format($order->total, 2, ',', '.') }} €</span>
-            </div>
-        </div>
-    </div>
 
-    <!-- Shipping Address Info -->
-    <div class="rounded-2xl border border-slate-800 bg-forge-900 p-6 text-sm text-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-            <div class="text-xs uppercase text-slate-400 font-semibold mb-1">Dirección de entrega</div>
-            <div class="font-semibold text-white">{{ $order->shipping_name }}</div>
-            <div>{{ $order->shipping_address }}</div>
-            <div>{{ $order->shipping_postal_code }} {{ $order->shipping_city }}</div>
-        </div>
-        <div>
-            <div class="text-xs uppercase text-slate-400 font-semibold mb-1">Contacto y Pago</div>
-            <div>{{ $order->shipping_email }}</div>
-            @if($order->shipping_phone)<div>{{ $order->shipping_phone }}</div>@endif
-            <div class="mt-1">Método: <span class="uppercase font-semibold text-cyan-300">{{ $order->payment_method }}</span></div>
+            <div class="soft-panel p-4 small text-secondary">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="fw-bold text-dark mb-1">Dirección de entrega</div>
+                        <div>{{ $order->shipping_name }}</div>
+                        <div>{{ $order->shipping_address }}</div>
+                        <div>{{ $order->shipping_postal_code }} {{ $order->shipping_city }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="fw-bold text-dark mb-1">Contacto</div>
+                        <div>{{ $order->shipping_email }}</div>
+                        @if($order->shipping_phone)<div>{{ $order->shipping_phone }}</div>@endif
+                        <div>Pago: <strong class="text-uppercase">{{ $order->payment_method }}</strong></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

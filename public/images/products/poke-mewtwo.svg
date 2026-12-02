@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#faf5ff"/>
+      <stop offset="100%" stop-color="#f3e8ff"/>
+    </radialGradient>
+    <linearGradient id="fig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="pedestal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <ellipse cx="200" cy="322" rx="115" ry="22" fill="#0f172a" opacity="0.08"/>
+  <ellipse cx="200" cy="316" rx="102" ry="19" fill="url(#pedestal)" stroke="#cbd5e1" stroke-width="2"/>
+  <ellipse cx="200" cy="310" rx="88" ry="13" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <path d="M230,275 Q300,285 280,210 Q268,180 245,215" fill="none" stroke="#9333ea" stroke-width="18" stroke-linecap="round"/><ellipse cx="200" cy="235" rx="46" ry="68" fill="url(#fig)" stroke="#94a3b8" stroke-width="2.5"/><ellipse cx="200" cy="252" rx="34" ry="38" fill="#a855f7" opacity="0.85"/><circle cx="200" cy="142" r="36" fill="url(#fig)" stroke="#94a3b8" stroke-width="2.5"/><circle cx="265" cy="170" r="22" fill="#c084fc" opacity="0.75"/><circle cx="265" cy="170" r="11" fill="#ffffff" opacity="0.9"/><path d="M182,138 L195,144 L184,148 Z" fill="#7e22ce"/><path d="M218,138 L205,144 L216,148 Z" fill="#7e22ce"/>
+  <text x="200" y="366" text-anchor="middle" fill="#1e293b" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="1.6">MEWTWO 3D</text>
+  <text x="200" y="384" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">LEGENDARIO · 26 CM</text>
+</svg>
