@@ -1,4 +1,4 @@
-# PolyForge 3D — Tienda de Figuras 3D con Analítica Avanzada & Filament
+# PokéPrint 3D — Tienda de Figuras 3D de Pokémon con Analítica Avanzada & Filament
 
 Tienda online completa construida en **Laravel 13** + **Filament 5** para figuras coleccionables impresas en 3D (Resina 8K, Resina Translúcida LED, PLA+ Silk), diseñada con un sistema integral de **analíticas paso a paso del embudo de compra**, telemetría de micro-interacciones en cliente y registro automático de excepciones.
 
@@ -53,8 +53,8 @@ Modelo `Analytic` con registro servidor + cliente (`public/js/analytics-tracker.
 ## Instalación y Arranque Local
 
 ```bash
-git clone https://github.com/ImDV-ui/polyforge3d-laravel-analytics.git
-cd polyforge3d-laravel-analytics
+git clone https://github.com/ImDV-ui/pokeprint3d-laravel-analytics.git
+cd pokeprint3d-laravel-analytics
 composer install
 cp .env.example .env
 php artisan key:generate

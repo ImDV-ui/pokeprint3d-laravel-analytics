@@ -7,6 +7,7 @@
     <meta name="analytics-endpoint" content="{{ route('analytics.track') }}">
     @stack('meta')
     <title>@yield('title', 'PokéPrint 3D — Tienda de Figuras 3D de Pokémon')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
     <!-- Bootstrap 5.3 & Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

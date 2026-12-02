@@ -38,6 +38,7 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('PokéPrint 3D · Admin')
+            ->favicon(asset('favicon.svg'))
             ->font('Plus Jakarta Sans')
             ->darkMode(false)
             ->colors([
