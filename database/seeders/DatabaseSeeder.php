@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Users (Admin + Demo Customer + 6 Collectors)
         User::updateOrCreate(
-            ['email' => 'admin@polyforge3d.com'],
+            ['email' => 'admin@poke3d.com'],
             [
                 'name' => 'Admin PokéPrint',
                 'password' => Hash::make('password'),
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $demoCustomer = User::updateOrCreate(
-            ['email' => 'cliente@polyforge3d.com'],
+            ['email' => 'cliente@poke3d.com'],
             [
                 'name' => 'Lucía Navarro',
                 'password' => Hash::make('password'),

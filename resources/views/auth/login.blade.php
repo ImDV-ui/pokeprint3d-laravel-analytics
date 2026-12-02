@@ -42,8 +42,8 @@
 
                 <div class="bg-light border rounded-4 p-3 small text-secondary">
                     <div class="fw-semibold text-dark mb-1">Cuentas demo:</div>
-                    <div>Cliente: <code>cliente@polyforge3d.com</code> / <code>password</code></div>
-                    <div>Admin: <code>admin@polyforge3d.com</code> / <code>password</code></div>
+                    <div>Cliente: <code>cliente@poke3d.com</code> / <code>password</code></div>
+                    <div>Admin: <code>admin@poke3d.com</code> / <code>password</code></div>
                 </div>
             </div>
         </div>

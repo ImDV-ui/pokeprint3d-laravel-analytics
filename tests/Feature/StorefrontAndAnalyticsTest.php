@@ -70,7 +70,7 @@ class StorefrontAndAnalyticsTest extends TestCase
 
     public function test_full_product_funnel_to_order_purchase(): void
     {
-        $user = User::where('email', 'cliente@polyforge3d.com')->firstOrFail();
+        $user = User::where('email', 'cliente@poke3d.com')->firstOrFail();
         $product = Product::where('slug', 'charizard-3d-edicion-llama')->firstOrFail();
         $initialStock = $product->stock;
 
@@ -132,8 +132,8 @@ class StorefrontAndAnalyticsTest extends TestCase
 
     public function test_filament_admin_panel_access_control_and_dashboard(): void
     {
-        $admin = User::where('email', 'admin@polyforge3d.com')->firstOrFail();
-        $customer = User::where('email', 'cliente@polyforge3d.com')->firstOrFail();
+        $admin = User::where('email', 'admin@poke3d.com')->firstOrFail();
+        $customer = User::where('email', 'cliente@poke3d.com')->firstOrFail();
 
         $this->actingAs($customer)->get('/admin')->assertStatus(403);
         $this->actingAs($admin)->get('/admin')->assertStatus(200)->assertSee('PokéPrint 3D');

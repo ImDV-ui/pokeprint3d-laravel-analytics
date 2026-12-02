@@ -272,8 +272,8 @@
                     <p class="text-secondary small mb-0">Figuras coleccionables de Pokémon impresas en 3D y pintadas a mano. Envíos rápidos a toda España.</p>
                 </div>
                 <div class="col-md-4 small text-secondary">
-                    <div><strong>Admin Filament:</strong> <a href="/admin" class="text-danger">/admin</a> (<code>admin@polyforge3d.com</code> / <code>password</code>)</div>
-                    <div><strong>Cliente Demo:</strong> <code>cliente@polyforge3d.com</code> / <code>password</code></div>
+                    <div><strong>Admin Filament:</strong> <a href="/admin" class="text-danger">/admin</a> (<code>admin@poke3d.com</code> / <code>password</code>)</div>
+                    <div><strong>Cliente Demo:</strong> <code>cliente@poke3d.com</code> / <code>password</code></div>
                 </div>
                 <div class="col-md-3 text-md-end small">
                     <a href="{{ route('demo.exception') }}" data-track="footer_test_exception" class="text-secondary text-decoration-underline">

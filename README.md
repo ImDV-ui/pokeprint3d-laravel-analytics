@@ -64,5 +64,5 @@ php artisan serve
 
 ## Credenciales de Prueba
 
-- **Panel Filament (`/admin`)**: `admin@polyforge3d.com` / `password`
-- **Cliente Demo (`/login`)**: `cliente@polyforge3d.com` / `password`
+- **Panel Filament (`/admin`)**: `admin@poke3d.com` / `password`
+- **Cliente Demo (`/login`)**: `cliente@poke3d.com` / `password`
