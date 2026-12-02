@@ -122,7 +122,7 @@ class DatabaseSeeder extends Seeder
                 'stock' => 14,
                 'is_featured' => true,
                 'description' => 'Figura 3D de Gengar con su clásica sonrisa traviesa sobre una base de niebla morada en resina translúcida.',
-                'image_url' => '/images/products/poke-gengar.svg',
+                'image_url' => '/images/products/poke-gengar.jpg',
                 'tags' => ['gengar', 'fantasma', 'morado', 'pokemon'],
             ],
             [
@@ -140,7 +140,7 @@ class DatabaseSeeder extends Seeder
                 'stock' => 19,
                 'is_featured' => true,
                 'description' => 'Squirtle en pose alegre sobre base con salpicadura de agua. Acabado suave de alta precisión y colores pastel súper limpios.',
-                'image_url' => '/images/products/poke-squirtle.svg',
+                'image_url' => '/images/products/poke-squirtle.jpg',
                 'tags' => ['squirtle', 'agua', 'inicial', 'pokemon'],
             ],
             [
@@ -158,7 +158,7 @@ class DatabaseSeeder extends Seeder
                 'stock' => 21,
                 'is_featured' => true,
                 'description' => 'Figura 3D de Bulbasaur con acabado mate premium y detalles esculpidos en el bulbo. Ligera, resistente y con base estable.',
-                'image_url' => '/images/products/poke-bulbasaur.svg',
+                'image_url' => '/images/products/poke-bulbasaur.jpg',
                 'tags' => ['bulbasaur', 'planta', 'inicial', 'pokemon'],
             ],
             [
@@ -176,7 +176,7 @@ class DatabaseSeeder extends Seeder
                 'stock' => 7,
                 'is_featured' => true,
                 'description' => 'Estatua coleccionable de Mewtwo flotando con esfera de energía psíquica. La pieza estrella para cualquier estantería Pokémon.',
-                'image_url' => '/images/products/poke-mewtwo.svg',
+                'image_url' => '/images/products/poke-mewtwo.jpg',
                 'tags' => ['mewtwo', 'legendario', 'psiquico', 'pokemon'],
             ],
             [
@@ -194,7 +194,7 @@ class DatabaseSeeder extends Seeder
                 'stock' => 18,
                 'is_featured' => false,
                 'description' => 'Adorable figura 3D de Eevee sentado con pelaje esculpido al detalle. Ideal como regalo o para completar tu equipo.',
-                'image_url' => '/images/products/poke-eevee.svg',
+                'image_url' => '/images/products/poke-eevee.jpg',
                 'tags' => ['eevee', 'clasicos', 'cute', 'pokemon'],
             ],
             [
@@ -212,7 +212,7 @@ class DatabaseSeeder extends Seeder
                 'stock' => 15,
                 'is_featured' => false,
                 'description' => 'Figura 3D de Snorlax echando la siesta en acabado mate súper agradable al tacto. Un clásico imprescindible en cualquier habitación.',
-                'image_url' => '/images/products/poke-snorlax.svg',
+                'image_url' => '/images/products/poke-snorlax.jpg',
                 'tags' => ['snorlax', 'clasicos', 'relax', 'pokemon'],
             ],
         ];
